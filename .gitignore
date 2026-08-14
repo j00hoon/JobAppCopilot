@@ -8,4 +8,5 @@ __pycache__/
 *.pyc
 frontend/.env.local
 backend/.env
-
+*.log
+*.tsbuildinfo

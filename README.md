@@ -6,6 +6,110 @@ Local-first Job Application Assistant for managing applications, resumes, cover 
 
 Phase 1에서 데이터베이스를 도입하지 않고, 지원 이력, 이력서, 커버레터, 공고 적합도 분석을 로컬 우선 방식으로 관리하기 위한 Job Application Assistant 프로젝트다.
 
+## Run Order
+
+실행 순서
+
+### 1. Open the project folder in VS Code
+
+### 1. VS Code에서 프로젝트 폴더 열기
+
+Open:
+
+열기:
+
+`C:\Users\j00ho\OneDrive\Desktop\Baik\Career\JobAppCopilot`
+
+### 2. Activate the Python virtual environment
+
+### 2. Python 가상환경 활성화
+
+If you restarted VS Code or opened a new terminal, activate `venv` again:
+
+VS Code를 다시 시작했거나 새 터미널을 열었다면 `venv`를 다시 활성화한다:
+
+```powershell
+cd C:\Users\j00ho\OneDrive\Desktop\Baik\Career\JobAppCopilot
+.\.venv\Scripts\Activate.ps1
+```
+
+If activation succeeds, the terminal usually shows `(.venv)` at the front.
+
+정상적으로 활성화되면 터미널 앞에 보통 `(.venv)`가 표시된다.
+
+### 3. Start the backend
+
+### 3. 백엔드 실행
+
+Run this in the project root:
+
+프로젝트 루트에서 아래 명령을 실행한다:
+
+```powershell
+cd C:\Users\j00ho\OneDrive\Desktop\Baik\Career\JobAppCopilot
+.\.venv\Scripts\python -m uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Health check URL:
+
+헬스 체크 주소:
+
+`http://127.0.0.1:8000/api/health`
+
+Expected response:
+
+예상 응답:
+
+```json
+{"status":"ok"}
+```
+
+### 4. Start the frontend
+
+### 4. 프론트엔드 실행
+
+Open a new terminal and run:
+
+새 터미널을 열고 아래 명령을 실행한다:
+
+```powershell
+cd C:\Users\j00ho\OneDrive\Desktop\Baik\Career\JobAppCopilot\frontend
+npm run dev
+```
+
+Frontend URL:
+
+프론트엔드 주소:
+
+`http://localhost:3000`
+
+### 5. Check the frontend environment variable
+
+### 5. 프론트엔드 환경변수 확인
+
+The frontend uses `NEXT_PUBLIC_API_BASE_URL` to call the backend.
+
+프론트엔드는 `NEXT_PUBLIC_API_BASE_URL` 환경변수로 백엔드를 호출한다.
+
+Create `frontend/.env.local` if needed:
+
+필요하면 `frontend/.env.local` 파일을 만든다:
+
+```env
+NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000
+```
+
+### 6. If you see 404 Not Found
+
+### 6. `404 Not Found`가 보일 때
+
+- `http://localhost:3000` is the frontend home page
+- `http://localhost:3000`은 프론트 홈 화면이다
+- `http://127.0.0.1:8000/api/health` is the backend health endpoint
+- `http://127.0.0.1:8000/api/health`는 백엔드 헬스체크 엔드포인트다
+- `http://127.0.0.1:8000/` may return `404 Not Found` because no root route exists yet
+- 아직 루트 라우트가 없기 때문에 `http://127.0.0.1:8000/`은 `404 Not Found`가 나올 수 있다
+
 ## Phase 1 Intent
 
 This repository is currently focused on architecture and implementation rules, not full feature delivery. The project will be built incrementally with a separated frontend and backend:
