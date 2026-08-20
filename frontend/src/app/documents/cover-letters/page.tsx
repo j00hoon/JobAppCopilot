@@ -1,13 +1,15 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { CoverLetterManager } from "@/components/cover-letter-manager";
+import { PageIntro } from "@/components/page-intro";
 
 export default function CoverLettersPage() {
   return (
-    <PlaceholderPage
-      eyebrow="Documents"
-      title="Cover Letters"
-      description="Track cover letter originals and generated drafts while preserving immutable source files."
-      note="This page will later show uploaded cover letters and generated derivatives."
-    />
+    <div className="space-y-8">
+      <PageIntro
+        eyebrow="Documents"
+        title="Cover Letters"
+        description="Upload and manage original cover letter files locally without modifying the source documents."
+      />
+      <CoverLetterManager />
+    </div>
   );
 }
-
