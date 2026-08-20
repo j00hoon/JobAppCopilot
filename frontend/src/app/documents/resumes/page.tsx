@@ -1,13 +1,15 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { PageIntro } from "@/components/page-intro";
+import { ResumeManager } from "@/components/resume-manager";
 
 export default function ResumesPage() {
   return (
-    <PlaceholderPage
-      eyebrow="Documents"
-      title="Resumes"
-      description="Manage resume originals and future AI-generated resume versions from one place."
-      note="This page will later show uploaded resumes, labels, categories, and versions."
-    />
+    <div className="space-y-8">
+      <PageIntro
+        eyebrow="Documents"
+        title="Resumes"
+        description="Upload and manage original resume files locally without modifying the source documents."
+      />
+      <ResumeManager />
+    </div>
   );
 }
-
